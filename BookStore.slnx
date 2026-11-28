@@ -1,3 +1,6 @@
 <Solution>
+  <Folder Name="/CustomMiddlewares/">
+    <File Path="CustomMiddlewares.cs" />
+  </Folder>
   <Project Path="BookStore/BookStore.csproj" />
 </Solution>

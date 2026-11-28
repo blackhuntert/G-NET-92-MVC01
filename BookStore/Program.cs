@@ -1,3 +1,5 @@
+using BookStore.CustomMiddlewares;
+
 namespace BookStore
 {
     public class Program
@@ -20,6 +22,24 @@ namespace BookStore
 
             app.UseHttpsRedirection();
             app.UseStaticFiles();
+
+            app.UseRequestTiming();
+
+            app.Use(async (context, next) =>
+            {
+                Console.WriteLine($"[Use] before next -> {context.Request.Path}");
+                await next();
+                Console.WriteLine($"[Use] after next  <- {context.Response.StatusCode}");
+            });
+
+
+            app.Map("/ping", branch =>
+            {
+                branch.Run(async context =>
+                {
+                    await context.Response.WriteAsync("pong");
+                });
+            });
 
             app.UseRouting();
 
